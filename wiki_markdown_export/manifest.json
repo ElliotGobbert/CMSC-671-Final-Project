@@ -1,0 +1,605 @@
+[
+  {
+    "page_id": "1082589207",
+    "title": "UMBC HPCF - chip",
+    "breadcrumb": "UMBC HPCF - chip",
+    "updated_at": "2026-12-11T20:15:36.698Z",
+    "version": 102,
+    "char_count": 8749,
+    "file": "UMBC_HPCF_chip/index.md"
+  },
+  {
+    "page_id": "1239908360",
+    "title": "Tutorials",
+    "breadcrumb": "UMBC HPCF - chip > Tutorials",
+    "updated_at": "2025-10-07T15:56:25.819Z",
+    "version": 11,
+    "char_count": 3013,
+    "file": "UMBC_HPCF_chip/Tutorials/index.md"
+  },
+  {
+    "page_id": "1112506439",
+    "title": "Getting Started on chip",
+    "breadcrumb": "UMBC HPCF - chip > Tutorials > Getting Started on chip",
+    "updated_at": "2026-02-03T13:56:29.189Z",
+    "version": 37,
+    "char_count": 19870,
+    "file": "UMBC_HPCF_chip/Tutorials/Getting_Started_on_chip.md"
+  },
+  {
+    "page_id": "1284276235",
+    "title": "How to Compile on chip",
+    "breadcrumb": "UMBC HPCF - chip > Tutorials > How to Compile on chip",
+    "updated_at": "2025-07-24T15:17:50.503Z",
+    "version": 20,
+    "char_count": 16875,
+    "file": "UMBC_HPCF_chip/Tutorials/How_to_Compile_on_chip.md"
+  },
+  {
+    "page_id": "1325957222",
+    "title": "How to Run on chip",
+    "breadcrumb": "UMBC HPCF - chip > Tutorials > How to Run on chip",
+    "updated_at": "2025-07-08T21:44:33.326Z",
+    "version": 1,
+    "char_count": 25716,
+    "file": "UMBC_HPCF_chip/Tutorials/How_to_Run_on_chip.md"
+  },
+  {
+    "page_id": "1418330113",
+    "title": "Quick Run Guide: How to run things on chip, with/without parallelism, with different compilers, etc.",
+    "breadcrumb": "UMBC HPCF - chip > Tutorials > Quick Run Guide: How to run things on chip, with/without parallelism, with different compilers, etc.",
+    "updated_at": "2025-10-31T14:19:50.372Z",
+    "version": 2,
+    "char_count": 9784,
+    "file": "UMBC_HPCF_chip/Tutorials/Quick_Run_Guide_How_to_run_things_on_chip_withwithout_parallelism_with_different/index.md"
+  },
+  {
+    "page_id": "1582628865",
+    "title": "Some Basics on chip....",
+    "breadcrumb": "UMBC HPCF - chip > Tutorials > Quick Run Guide: How to run things on chip, with/without parallelism, with different compilers, etc. > Some Basics on chip....",
+    "updated_at": "2026-06-03T02:49:33.816Z",
+    "version": 1,
+    "char_count": 2888,
+    "file": "UMBC_HPCF_chip/Tutorials/Quick_Run_Guide_How_to_run_things_on_chip_withwithout_parallelism_with_different/Some_Basics_on_chip.md"
+  },
+  {
+    "page_id": "2283077637",
+    "title": "Database Creation, Saving, and Loading on chip",
+    "breadcrumb": "UMBC HPCF - chip > Tutorials > Database Creation, Saving, and Loading on chip",
+    "updated_at": "2026-06-22T19:11:27.720Z",
+    "version": 1,
+    "char_count": 9607,
+    "file": "UMBC_HPCF_chip/Tutorials/Database_Creation_Saving_and_Loading_on_chip.md"
+  },
+  {
+    "page_id": "2282749955",
+    "title": "Common SQLite Commands and Common Errors",
+    "breadcrumb": "UMBC HPCF - chip > Tutorials > Common SQLite Commands and Common Errors",
+    "updated_at": "2026-06-22T19:09:49.875Z",
+    "version": 3,
+    "char_count": 4575,
+    "file": "UMBC_HPCF_chip/Tutorials/Common_SQLite_Commands_and_Common_Errors.md"
+  },
+  {
+    "page_id": "1219461147",
+    "title": "Connecting to chip HPC",
+    "breadcrumb": "UMBC HPCF - chip > Connecting to chip HPC",
+    "updated_at": "2026-10-22T16:02:12.331Z",
+    "version": 23,
+    "char_count": 6485,
+    "file": "UMBC_HPCF_chip/Connecting_to_chip_HPC/index.md"
+  },
+  {
+    "page_id": "1033437227",
+    "title": "Access & User Environment",
+    "breadcrumb": "UMBC HPCF - chip > Connecting to chip HPC > Access & User Environment",
+    "updated_at": "2025-09-08T18:24:55.726Z",
+    "version": 7,
+    "char_count": 4914,
+    "file": "UMBC_HPCF_chip/Connecting_to_chip_HPC/Access_User_Environment/index.md"
+  },
+  {
+    "page_id": "1464467471",
+    "title": "How do I request a Chip Account?",
+    "breadcrumb": "UMBC HPCF - chip > Connecting to chip HPC > Access & User Environment > How do I request a Chip Account?",
+    "updated_at": "2026-12-09T19:42:22.711Z",
+    "version": 3,
+    "char_count": 2148,
+    "file": "UMBC_HPCF_chip/Connecting_to_chip_HPC/Access_User_Environment/How_do_I_request_a_Chip_Account.md"
+  },
+  {
+    "page_id": "1161756678",
+    "title": "File Transfer To and From chip",
+    "breadcrumb": "UMBC HPCF - chip > Connecting to chip HPC > File Transfer To and From chip",
+    "updated_at": "2025-07-22T02:05:26.804Z",
+    "version": 12,
+    "char_count": 11377,
+    "file": "UMBC_HPCF_chip/Connecting_to_chip_HPC/File_Transfer_To_and_From_chip.md"
+  },
+  {
+    "page_id": "1202749443",
+    "title": "Accessing GUI Applications on Chip Using X11 Forwarding",
+    "breadcrumb": "UMBC HPCF - chip > Connecting to chip HPC > Accessing GUI Applications on Chip Using X11 Forwarding",
+    "updated_at": "2025-12-12T19:49:51.305Z",
+    "version": 5,
+    "char_count": 4644,
+    "file": "UMBC_HPCF_chip/Connecting_to_chip_HPC/Accessing_GUI_Applications_on_Chip_Using_X11_Forwarding.md"
+  },
+  {
+    "page_id": "1072693277",
+    "title": "User Environment",
+    "breadcrumb": "UMBC HPCF - chip > Connecting to chip HPC > User Environment",
+    "updated_at": "2025-03-20T17:20:03.704Z",
+    "version": 1,
+    "char_count": 592,
+    "file": "UMBC_HPCF_chip/Connecting_to_chip_HPC/User_Environment/index.md"
+  },
+  {
+    "page_id": "1105002503",
+    "title": "How to check research volume usage on chip?",
+    "breadcrumb": "UMBC HPCF - chip > Connecting to chip HPC > User Environment > How to check research volume usage on chip?",
+    "updated_at": "2025-04-10T13:47:59.138Z",
+    "version": 2,
+    "char_count": 824,
+    "file": "UMBC_HPCF_chip/Connecting_to_chip_HPC/User_Environment/How_to_check_research_volume_usage_on_chip.md"
+  },
+  {
+    "page_id": "1133543431",
+    "title": "How can I avoid duo when logging into Chip?",
+    "breadcrumb": "UMBC HPCF - chip > Connecting to chip HPC > User Environment > How can I avoid duo when logging into Chip?",
+    "updated_at": "2025-04-16T15:10:15.745Z",
+    "version": 2,
+    "char_count": 1378,
+    "file": "UMBC_HPCF_chip/Connecting_to_chip_HPC/User_Environment/How_can_I_avoid_duo_when_logging_into_Chip.md"
+  },
+  {
+    "page_id": "1141800970",
+    "title": "How to connect to chip with VSCode?",
+    "breadcrumb": "UMBC HPCF - chip > Connecting to chip HPC > User Environment > How to connect to chip with VSCode?",
+    "updated_at": "2025-11-19T14:52:49.625Z",
+    "version": 4,
+    "char_count": 3228,
+    "file": "UMBC_HPCF_chip/Connecting_to_chip_HPC/User_Environment/How_to_connect_to_chip_with_VSCode.md"
+  },
+  {
+    "page_id": "1327431728",
+    "title": "How to request a user/group account on chip",
+    "breadcrumb": "UMBC HPCF - chip > Connecting to chip HPC > User Environment > How to request a user/group account on chip",
+    "updated_at": "2026-07-28T17:34:11.455Z",
+    "version": 2,
+    "char_count": 2386,
+    "file": "UMBC_HPCF_chip/Connecting_to_chip_HPC/User_Environment/How_to_request_a_usergroup_account_on_chip.md"
+  },
+  {
+    "page_id": "1320157192",
+    "title": "Timeouts and possible causes",
+    "breadcrumb": "UMBC HPCF - chip > Connecting to chip HPC > Timeouts and possible causes",
+    "updated_at": "2026-06-03T02:51:03.391Z",
+    "version": 1,
+    "char_count": 3278,
+    "file": "UMBC_HPCF_chip/Connecting_to_chip_HPC/Timeouts_and_possible_causes.md"
+  },
+  {
+    "page_id": "1357283329",
+    "title": "Removing Users from Chip",
+    "breadcrumb": "UMBC HPCF - chip > Connecting to chip HPC > Removing Users from Chip",
+    "updated_at": "2025-07-21T13:59:09.132Z",
+    "version": 2,
+    "char_count": 2586,
+    "file": "UMBC_HPCF_chip/Connecting_to_chip_HPC/Removing_Users_from_Chip.md"
+  },
+  {
+    "page_id": "1072267344",
+    "title": "Storage",
+    "breadcrumb": "UMBC HPCF - chip > Storage",
+    "updated_at": "2025-10-28T15:02:36.208Z",
+    "version": 35,
+    "char_count": 8130,
+    "file": "UMBC_HPCF_chip/Storage/index.md"
+  },
+  {
+    "page_id": "1104609306",
+    "title": "How to check home directory usage on chip?",
+    "breadcrumb": "UMBC HPCF - chip > Storage > How to check home directory usage on chip?",
+    "updated_at": "2025-04-10T13:47:38.190Z",
+    "version": 3,
+    "char_count": 1167,
+    "file": "UMBC_HPCF_chip/Storage/How_to_check_home_directory_usage_on_chip.md"
+  },
+  {
+    "page_id": "1118765095",
+    "title": "What to do if I run out of space in my chip home directory?",
+    "breadcrumb": "UMBC HPCF - chip > Storage > What to do if I run out of space in my chip home directory?",
+    "updated_at": "2025-09-15T13:51:47.137Z",
+    "version": 9,
+    "char_count": 7648,
+    "file": "UMBC_HPCF_chip/Storage/What_to_do_if_I_run_out_of_space_in_my_chip_home_directory.md"
+  },
+  {
+    "page_id": "1139834903",
+    "title": "How do I access ada research storage ?",
+    "breadcrumb": "UMBC HPCF - chip > Storage > How do I access ada research storage ?",
+    "updated_at": "2025-07-09T16:12:07.722Z",
+    "version": 3,
+    "char_count": 717,
+    "file": "UMBC_HPCF_chip/Storage/How_do_I_access_ada_research_storage.md"
+  },
+  {
+    "page_id": "1239744625",
+    "title": "'umask' Setting",
+    "breadcrumb": "UMBC HPCF - chip > Storage > 'umask' Setting",
+    "updated_at": "2025-06-11T14:51:27.464Z",
+    "version": 7,
+    "char_count": 5067,
+    "file": "UMBC_HPCF_chip/Storage/umask_Setting.md"
+  },
+  {
+    "page_id": "1239810081",
+    "title": "Permissions for files/directories",
+    "breadcrumb": "UMBC HPCF - chip > Storage > Permissions for files/directories",
+    "updated_at": "2025-12-18T14:10:29.399Z",
+    "version": 12,
+    "char_count": 4210,
+    "file": "UMBC_HPCF_chip/Storage/Permissions_for_filesdirectories.md"
+  },
+  {
+    "page_id": "1268350978",
+    "title": "Posture on Sensitive Data",
+    "breadcrumb": "UMBC HPCF - chip > Storage > Posture on Sensitive Data",
+    "updated_at": "2025-06-10T20:32:31.146Z",
+    "version": 1,
+    "char_count": 162,
+    "file": "UMBC_HPCF_chip/Storage/Posture_on_Sensitive_Data.md"
+  },
+  {
+    "page_id": "1285718125",
+    "title": "Scratch Space/Temporary Storage Directory",
+    "breadcrumb": "UMBC HPCF - chip > Storage > Scratch Space/Temporary Storage Directory",
+    "updated_at": "2025-12-17T19:29:29.099Z",
+    "version": 3,
+    "char_count": 3042,
+    "file": "UMBC_HPCF_chip/Storage/Scratch_SpaceTemporary_Storage_Directory.md"
+  },
+  {
+    "page_id": "1330806818",
+    "title": "Common Storage Errors",
+    "breadcrumb": "UMBC HPCF - chip > Storage > Common Storage Errors",
+    "updated_at": "2025-12-17T19:29:54.106Z",
+    "version": 2,
+    "char_count": 1506,
+    "file": "UMBC_HPCF_chip/Storage/Common_Storage_Errors.md"
+  },
+  {
+    "page_id": "1576534018",
+    "title": "Uploading Data to the Cluster",
+    "breadcrumb": "UMBC HPCF - chip > Storage > Uploading Data to the Cluster",
+    "updated_at": "2025-12-17T19:30:43.743Z",
+    "version": 3,
+    "char_count": 2538,
+    "file": "UMBC_HPCF_chip/Storage/Uploading_Data_to_the_Cluster.md"
+  },
+  {
+    "page_id": "1289486353",
+    "title": "Cluster Specifications",
+    "breadcrumb": "UMBC HPCF - chip > Cluster Specifications",
+    "updated_at": "2026-05-27T15:58:20.369Z",
+    "version": 27,
+    "char_count": 5884,
+    "file": "UMBC_HPCF_chip/Cluster_Specifications/index.md"
+  },
+  {
+    "page_id": "1333821495",
+    "title": "Node Schematics",
+    "breadcrumb": "UMBC HPCF - chip > Cluster Specifications > Node Schematics",
+    "updated_at": "2026-04-23T15:25:10.993Z",
+    "version": 13,
+    "char_count": 3689,
+    "file": "UMBC_HPCF_chip/Cluster_Specifications/Node_Schematics.md"
+  },
+  {
+    "page_id": "1456111618",
+    "title": "Load Balancing on the Login Nodes",
+    "breadcrumb": "UMBC HPCF - chip > Cluster Specifications > Load Balancing on the Login Nodes",
+    "updated_at": "2025-09-04T15:55:55.932Z",
+    "version": 1,
+    "char_count": 1166,
+    "file": "UMBC_HPCF_chip/Cluster_Specifications/Load_Balancing_on_the_Login_Nodes.md"
+  },
+  {
+    "page_id": "1218871343",
+    "title": "Editing Code",
+    "breadcrumb": "UMBC HPCF - chip > Editing Code",
+    "updated_at": "2025-10-07T15:53:39.270Z",
+    "version": 11,
+    "char_count": 1459,
+    "file": "UMBC_HPCF_chip/Editing_Code/index.md"
+  },
+  {
+    "page_id": "1333854245",
+    "title": "How to Edit Code on chip",
+    "breadcrumb": "UMBC HPCF - chip > Editing Code > How to Edit Code on chip",
+    "updated_at": "2025-08-11T17:57:17.793Z",
+    "version": 9,
+    "char_count": 4878,
+    "file": "UMBC_HPCF_chip/Editing_Code/How_to_Edit_Code_on_chip.md"
+  },
+  {
+    "page_id": "1033142321",
+    "title": "Slurm",
+    "breadcrumb": "UMBC HPCF - chip > Slurm",
+    "updated_at": "2025-10-07T15:53:51.554Z",
+    "version": 47,
+    "char_count": 5046,
+    "file": "UMBC_HPCF_chip/Slurm/index.md"
+  },
+  {
+    "page_id": "1249509377",
+    "title": "chip Partitions and Usage",
+    "breadcrumb": "UMBC HPCF - chip > Slurm > chip Partitions and Usage",
+    "updated_at": "2026-10-30T15:55:46.102Z",
+    "version": 67,
+    "char_count": 6889,
+    "file": "UMBC_HPCF_chip/Slurm/chip_Partitions_and_Usage/index.md"
+  },
+  {
+    "page_id": "1606189059",
+    "title": "Accessing PI GPU Partitions",
+    "breadcrumb": "UMBC HPCF - chip > Slurm > chip Partitions and Usage > Accessing PI GPU Partitions",
+    "updated_at": "2026-10-30T14:00:28.496Z",
+    "version": 6,
+    "char_count": 2292,
+    "file": "UMBC_HPCF_chip/Slurm/chip_Partitions_and_Usage/Accessing_PI_GPU_Partitions.md"
+  },
+  {
+    "page_id": "1335951387",
+    "title": "Basic Slurm Commands",
+    "breadcrumb": "UMBC HPCF - chip > Slurm > Basic Slurm Commands",
+    "updated_at": "2025-08-21T15:58:03.808Z",
+    "version": 23,
+    "char_count": 15179,
+    "file": "UMBC_HPCF_chip/Slurm/Basic_Slurm_Commands.md"
+  },
+  {
+    "page_id": "1134264329",
+    "title": "How do I run an interactive job?",
+    "breadcrumb": "UMBC HPCF - chip > Slurm > How do I run an interactive job?",
+    "updated_at": "2026-01-07T15:42:04.893Z",
+    "version": 7,
+    "char_count": 826,
+    "file": "UMBC_HPCF_chip/Slurm/How_do_I_run_an_interactive_job.md"
+  },
+  {
+    "page_id": "1173389327",
+    "title": "chip-cpu QOS Restrictions",
+    "breadcrumb": "UMBC HPCF - chip > Slurm > chip-cpu QOS Restrictions",
+    "updated_at": "2025-08-12T17:21:13.614Z",
+    "version": 6,
+    "char_count": 1537,
+    "file": "UMBC_HPCF_chip/Slurm/chip_cpu_QOS_Restrictions.md"
+  },
+  {
+    "page_id": "1266647043",
+    "title": "More about the srun, sbatch, and salloc commands",
+    "breadcrumb": "UMBC HPCF - chip > Slurm > More about the srun, sbatch, and salloc commands",
+    "updated_at": "2026-04-01T16:20:12.264Z",
+    "version": 29,
+    "char_count": 7983,
+    "file": "UMBC_HPCF_chip/Slurm/More_about_the_srun_sbatch_and_salloc_commands.md"
+  },
+  {
+    "page_id": "1321664513",
+    "title": "How do I request GPU memory?",
+    "breadcrumb": "UMBC HPCF - chip > Slurm > How do I request GPU memory?",
+    "updated_at": "2026-09-16T22:44:38.723Z",
+    "version": 12,
+    "char_count": 12620,
+    "file": "UMBC_HPCF_chip/Slurm/How_do_I_request_GPU_memory.md"
+  },
+  {
+    "page_id": "1331462152",
+    "title": "Common Errors running Python and Spark in Parallel computing",
+    "breadcrumb": "UMBC HPCF - chip > Slurm > Common Errors running Python and Spark in Parallel computing",
+    "updated_at": "2025-07-15T17:46:56.809Z",
+    "version": 3,
+    "char_count": 5256,
+    "file": "UMBC_HPCF_chip/Slurm/Common_Errors_running_Python_and_Spark_in_Parallel_computing.md"
+  },
+  {
+    "page_id": "1354399761",
+    "title": "Common Slurm Errors",
+    "breadcrumb": "UMBC HPCF - chip > Slurm > Common Slurm Errors",
+    "updated_at": "2025-08-13T19:36:37.617Z",
+    "version": 5,
+    "char_count": 15295,
+    "file": "UMBC_HPCF_chip/Slurm/Common_Slurm_Errors.md"
+  },
+  {
+    "page_id": "1398407192",
+    "title": "Apptainer on chip (via Slurm)",
+    "breadcrumb": "UMBC HPCF - chip > Slurm > Apptainer on chip (via Slurm)",
+    "updated_at": "2026-04-21T17:52:42.054Z",
+    "version": 3,
+    "char_count": 10854,
+    "file": "UMBC_HPCF_chip/Slurm/Apptainer_on_chip_via_Slurm.md"
+  },
+  {
+    "page_id": "2195783710",
+    "title": "Best Practices: Environment Setup in Slurm sbatch Scripts vs .bashrc",
+    "breadcrumb": "UMBC HPCF - chip > Slurm > Best Practices: Environment Setup in Slurm sbatch Scripts vs .bashrc",
+    "updated_at": "2026-06-03T03:02:45.944Z",
+    "version": 2,
+    "char_count": 7987,
+    "file": "UMBC_HPCF_chip/Slurm/Best_Practices_Environment_Setup_in_Slurm_sbatch_Scripts_vs_bashrc.md"
+  },
+  {
+    "page_id": "2469855245",
+    "title": "HPC Exit Codes",
+    "breadcrumb": "UMBC HPCF - chip > Slurm > HPC Exit Codes",
+    "updated_at": "2026-10-14T15:53:22.644Z",
+    "version": 7,
+    "char_count": 2868,
+    "file": "UMBC_HPCF_chip/Slurm/HPC_Exit_Codes.md"
+  },
+  {
+    "page_id": "2577235969",
+    "title": "How to Receive Slurm Updates via Email",
+    "breadcrumb": "UMBC HPCF - chip > Slurm > How to Receive Slurm Updates via Email",
+    "updated_at": "2026-09-14T15:30:20.241Z",
+    "version": 2,
+    "char_count": 1394,
+    "file": "UMBC_HPCF_chip/Slurm/How_to_Receive_Slurm_Updates_via_Email.md"
+  },
+  {
+    "page_id": "2618032129",
+    "title": "Preemption in Slurm",
+    "breadcrumb": "UMBC HPCF - chip > Slurm > Preemption in Slurm",
+    "updated_at": "2026-11-02T14:20:47.020Z",
+    "version": 4,
+    "char_count": 5239,
+    "file": "UMBC_HPCF_chip/Slurm/Preemption_in_Slurm.md"
+  },
+  {
+    "page_id": "2712731655",
+    "title": "Scheduling Recurring Jobs with Scrontab",
+    "breadcrumb": "UMBC HPCF - chip > Slurm > Scheduling Recurring Jobs with Scrontab",
+    "updated_at": "2026-10-30T15:05:01.340Z",
+    "version": 4,
+    "char_count": 8669,
+    "file": "UMBC_HPCF_chip/Slurm/Scheduling_Recurring_Jobs_with_Scrontab.md"
+  },
+  {
+    "page_id": "1032880207",
+    "title": "Available Software and Packages on chip (Not University-wide)",
+    "breadcrumb": "UMBC HPCF - chip > Available Software and Packages on chip (Not University-wide)",
+    "updated_at": "2026-02-11T14:50:07.706Z",
+    "version": 20,
+    "char_count": 37642,
+    "file": "UMBC_HPCF_chip/Available_Software_and_Packages_on_chip_Not_University_wide/index.md"
+  },
+  {
+    "page_id": "1033404435",
+    "title": "What is the chip module system?",
+    "breadcrumb": "UMBC HPCF - chip > Available Software and Packages on chip (Not University-wide) > What is the chip module system?",
+    "updated_at": "2025-04-15T21:28:04.579Z",
+    "version": 3,
+    "char_count": 715,
+    "file": "UMBC_HPCF_chip/Available_Software_and_Packages_on_chip_Not_University_wide/What_is_the_chip_module_system.md"
+  },
+  {
+    "page_id": "1033535508",
+    "title": "Using Python on chip",
+    "breadcrumb": "UMBC HPCF - chip > Available Software and Packages on chip (Not University-wide) > Using Python on chip",
+    "updated_at": "2025-07-18T15:36:38.867Z",
+    "version": 7,
+    "char_count": 809,
+    "file": "UMBC_HPCF_chip/Available_Software_and_Packages_on_chip_Not_University_wide/Using_Python_on_chip/index.md"
+  },
+  {
+    "page_id": "1033076786",
+    "title": "Virtual Environments",
+    "breadcrumb": "UMBC HPCF - chip > Available Software and Packages on chip (Not University-wide) > Using Python on chip > Virtual Environments",
+    "updated_at": "2025-03-04T21:37:05.731Z",
+    "version": 1,
+    "char_count": 589,
+    "file": "UMBC_HPCF_chip/Available_Software_and_Packages_on_chip_Not_University_wide/Using_Python_on_chip/Virtual_Environments/index.md"
+  },
+  {
+    "page_id": "1032814637",
+    "title": "Conda Virtual Environments",
+    "breadcrumb": "UMBC HPCF - chip > Available Software and Packages on chip (Not University-wide) > Using Python on chip > Virtual Environments > Conda Virtual Environments",
+    "updated_at": "2025-12-05T19:27:56.014Z",
+    "version": 14,
+    "char_count": 12510,
+    "file": "UMBC_HPCF_chip/Available_Software_and_Packages_on_chip_Not_University_wide/Using_Python_on_chip/Virtual_Environments/Conda_Virtual_Environments.md"
+  },
+  {
+    "page_id": "1033863206",
+    "title": "pyVenv virtual environments",
+    "breadcrumb": "UMBC HPCF - chip > Available Software and Packages on chip (Not University-wide) > Using Python on chip > Virtual Environments > pyVenv virtual environments",
+    "updated_at": "2025-04-10T19:10:04.312Z",
+    "version": 3,
+    "char_count": 7246,
+    "file": "UMBC_HPCF_chip/Available_Software_and_Packages_on_chip_Not_University_wide/Using_Python_on_chip/Virtual_Environments/pyVenv_virtual_environments.md"
+  },
+  {
+    "page_id": "1129578504",
+    "title": "Why am I getting \"OSError: [Errno 28] No space left on device\" error ?",
+    "breadcrumb": "UMBC HPCF - chip > Available Software and Packages on chip (Not University-wide) > Using Python on chip > Virtual Environments > Why am I getting \"OSError: [Errno 28] No space left on device\" error ?",
+    "updated_at": "2025-04-15T15:17:06.633Z",
+    "version": 3,
+    "char_count": 1279,
+    "file": "UMBC_HPCF_chip/Available_Software_and_Packages_on_chip_Not_University_wide/Using_Python_on_chip/Virtual_Environments/Why_am_I_getting_OSError_Errno_28_No_space_left_on_device_error.md"
+  },
+  {
+    "page_id": "1141899283",
+    "title": "How to change where pip installs packages?",
+    "breadcrumb": "UMBC HPCF - chip > Available Software and Packages on chip (Not University-wide) > Using Python on chip > Virtual Environments > How to change where pip installs packages?",
+    "updated_at": "2025-04-18T17:50:53.948Z",
+    "version": 1,
+    "char_count": 1186,
+    "file": "UMBC_HPCF_chip/Available_Software_and_Packages_on_chip_Not_University_wide/Using_Python_on_chip/Virtual_Environments/How_to_change_where_pip_installs_packages.md"
+  },
+  {
+    "page_id": "1150156801",
+    "title": "mpi4py Installation",
+    "breadcrumb": "UMBC HPCF - chip > Available Software and Packages on chip (Not University-wide) > Using Python on chip > mpi4py Installation",
+    "updated_at": "2025-04-21T15:22:37.117Z",
+    "version": 1,
+    "char_count": 4983,
+    "file": "UMBC_HPCF_chip/Available_Software_and_Packages_on_chip_Not_University_wide/Using_Python_on_chip/mpi4py_Installation.md"
+  },
+  {
+    "page_id": "1330053125",
+    "title": "How to use modules",
+    "breadcrumb": "UMBC HPCF - chip > Available Software and Packages on chip (Not University-wide) > How to use modules",
+    "updated_at": "2025-08-14T16:40:17.062Z",
+    "version": 16,
+    "char_count": 5892,
+    "file": "UMBC_HPCF_chip/Available_Software_and_Packages_on_chip_Not_University_wide/How_to_use_modules.md"
+  },
+  {
+    "page_id": "1382088721",
+    "title": "Gaussian 16",
+    "breadcrumb": "UMBC HPCF - chip > Available Software and Packages on chip (Not University-wide) > Gaussian 16",
+    "updated_at": "2025-08-01T16:52:14.245Z",
+    "version": 4,
+    "char_count": 6530,
+    "file": "UMBC_HPCF_chip/Available_Software_and_Packages_on_chip_Not_University_wide/Gaussian_16.md"
+  },
+  {
+    "page_id": "1408335873",
+    "title": "Running an LLM using Ollama on chip",
+    "breadcrumb": "UMBC HPCF - chip > Available Software and Packages on chip (Not University-wide) > Running an LLM using Ollama on chip",
+    "updated_at": "2026-01-07T17:40:57.778Z",
+    "version": 7,
+    "char_count": 7498,
+    "file": "UMBC_HPCF_chip/Available_Software_and_Packages_on_chip_Not_University_wide/Running_an_LLM_using_Ollama_on_chip.md"
+  },
+  {
+    "page_id": "1412956168",
+    "title": "SSH Port Forwarding/SSH Tunneling",
+    "breadcrumb": "UMBC HPCF - chip > Available Software and Packages on chip (Not University-wide) > SSH Port Forwarding/SSH Tunneling",
+    "updated_at": "2026-04-13T15:06:47.722Z",
+    "version": 1,
+    "char_count": 3496,
+    "file": "UMBC_HPCF_chip/Available_Software_and_Packages_on_chip_Not_University_wide/SSH_Port_ForwardingSSH_Tunneling.md"
+  },
+  {
+    "page_id": "1690402830",
+    "title": "Weather Research and Forecasting Model (WRF)",
+    "breadcrumb": "UMBC HPCF - chip > Available Software and Packages on chip (Not University-wide) > Weather Research and Forecasting Model (WRF)",
+    "updated_at": "2026-06-03T18:16:29.816Z",
+    "version": 2,
+    "char_count": 19447,
+    "file": "UMBC_HPCF_chip/Available_Software_and_Packages_on_chip_Not_University_wide/Weather_Research_and_Forecasting_Model_WRF.md"
+  },
+  {
+    "page_id": "1851686915",
+    "title": "MATLAB on chip",
+    "breadcrumb": "UMBC HPCF - chip > Available Software and Packages on chip (Not University-wide) > MATLAB on chip",
+    "updated_at": "2026-01-28T19:56:46.679Z",
+    "version": 3,
+    "char_count": 2375,
+    "file": "UMBC_HPCF_chip/Available_Software_and_Packages_on_chip_Not_University_wide/MATLAB_on_chip.md"
+  }
+]
