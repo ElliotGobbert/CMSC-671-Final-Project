@@ -27,7 +27,6 @@ source "${WORK_DIR}/chiprag_venv/bin/activate"
 # Make sure data/benchmark_25.json exists
 python prepare_benchmark.py
 
-# Update --wiki-pdf to wherever you placed the original wiki PDF
 python -u run_baseline.py \
   --benchmark data/benchmark_25.json \
   --rt-csv allDoitTickets_CLEANED.csv \

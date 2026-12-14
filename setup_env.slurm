@@ -4,13 +4,16 @@
 #SBATCH --error=./output/setup_env_%j.err
 #SBATCH --cluster=chip-cpu
 #SBATCH --account=pi_doit
-#SBATCH --partition=general
-#SBATCH --qos=short
+#SBATCH --partition=support
+#SBATCH --qos=support
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=4
 #SBATCH --mem=16G
 #SBATCH --time=00:20:00
+## Uncomment one line below to pin a specific node if support has others:
+##SBATCH --nodelist=c18-49
+##SBATCH --nodelist=c18-50
 
 set -euo pipefail
 cd "$SLURM_SUBMIT_DIR"
