@@ -19,7 +19,7 @@
 - **Quick iteration (1–3 edited files):** Use `upload_files` to push only the specific modified files directly into the active cluster workspace for testing (never upload `venv`, `.git`, `rag_cache/`, model caches, or large data/log directories). Once tested and working, commit and push locally so Git stays clean.
 - **Branch switches or multi-file/committed changes:** Commit and push locally, then call `git_pull` on the cluster.
 - **Retrieving artifacts:** Use `download_file` to pull small output artifacts (e.g., the generated answer logs such as `results/paper_scripts/Qwen_rt_v1.txt` or `results/paper_scripts/V1_mistral_wiki.txt`, summary CSVs, plots) back to the local workspace for inspection.
-- Before calling `sbatch`, verify that any `--output` / `--error` parent directory (e.g., `./logs`, tracked via `logs/.gitkeep`) exists so Slurm does not silently drop logs.
+- Before calling `sbatch`, verify that any `--output` / `--error` parent directory (e.g., `/umbc/rs/pi_doit/users/elliotg2/CMSC-671-Final-Project/logs`, tracked via `logs/.gitkeep`) exists so Slurm does not silently drop logs.
 - Do not commit `data/allDoitTickets_CLEANED.csv`, `data/wiki_data.pdf`, or generated answer logs containing institutional content without asking the user first.
 
 ## Login Node Etiquette
@@ -35,7 +35,7 @@ All 8 experiment scripts run LLM inference with Hugging Face Transformers and ne
 - Reference allocation from `REPRODUCIBILITY.md` (illustrative, not verified for every run; confirm against `sinfo` first): `--cluster=chip-gpu --partition=gpu --qos=chip-gpu --gres=gpu:1 --mem=24G --time=06:00:00`. Also confirm the correct `--account` with the user.
 - Python environment: `module load Python/3.12.3-GCCcore-13.3.0`, then a venv. Packages: `torch`, `transformers` (recent, ~4.56+ because some scripts use `dtype=`), `accelerate`, `sentence-transformers`, `faiss-cpu`, `pandas`, `numpy`, `pypdf`, `pyarrow`.
 - Point `HF_HOME` at a location with enough space (e.g. under the pi_doit workspace) so the models are not downloaded into a small home quota.
-- Scripts resolve `data/`, `results/` and `rag_cache/` relative to the repo root (via `__file__`), but submit Slurm jobs from the repo root (`sbatch slurm/<name>.slurm`) because `#SBATCH --output=./logs/...` is relative to the submit directory. One venv (`chiprag_venv`, built by `slurm/setup_env.slurm` from `requirements.txt`) covers every script.
+- Scripts resolve `data/`, `results/` and `rag_cache/` relative to the repo root (via `__file__`), so they work from any directory. The Slurm scripts locate the repo root themselves (walking up from the submit directory to `requirements.txt`), so `sbatch slurm/<name>.slurm` from the root and `sbatch <name>.slurm` from inside `slurm/` both work. Their `#SBATCH --output/--error` lines are absolute paths into `<repo>/logs/` (Slurm directives cannot use variables, and a relative path would resolve against the submit directory). One venv (`chiprag_venv`, built by `slurm/setup_env.slurm` from `requirements.txt`) covers every script.
 - Run one config per job (or sequentially in one job), and keep each config's log file separate so answers are not mixed between runs.
 
 ## `chip-cpu` Slurm Template (only for non-GPU helper jobs)
@@ -44,8 +44,8 @@ Use this working configuration as the baseline for lightweight CPU jobs (e.g. en
 ```
 #!/bin/bash
 #SBATCH --job-name=cpu_job
-#SBATCH --output=./logs/cpu_job_%j.out
-#SBATCH --error=./logs/cpu_job_%j.err
+#SBATCH --output=/umbc/rs/pi_doit/users/elliotg2/CMSC-671-Final-Project/logs/cpu_job_%j.out
+#SBATCH --error=/umbc/rs/pi_doit/users/elliotg2/CMSC-671-Final-Project/logs/cpu_job_%j.err
 #SBATCH --cluster=chip-cpu
 #SBATCH --nodes=1
 #SBATCH --partition=support

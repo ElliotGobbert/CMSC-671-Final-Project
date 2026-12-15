@@ -96,7 +96,7 @@ The scripts resolve their inputs relative to the repository root, so they can be
 | `results/paper_scripts/` | Answer logs written by the eight `code/V_*.py` scripts |
 | `rag_cache/` | FAISS/parquet cache written by `V_Qwen_RT.py` (repo root) |
 
-The batch baseline pipeline lives in `scripts/` (`run_baseline.py`, `prepare_benchmark.py`, `export_confluence_wiki.py`), with Slurm job scripts in `slurm/`. Submit them from the repository root (for example `sbatch slurm/run_baseline.slurm`); Slurm output goes to `logs/`. Archived logs from the original baseline run are in `results/baseline/logs/`.
+The batch baseline pipeline lives in `scripts/` (`run_baseline.py`, `prepare_benchmark.py`, `export_confluence_wiki.py`), with Slurm job scripts in `slurm/`. The Slurm scripts find the repository root on their own, so you can submit from the root (`sbatch slurm/run_baseline.slurm`) or from inside `slurm/` (`sbatch run_baseline.slurm`). Slurm output goes to `logs/` through absolute `#SBATCH --output/--error` paths, so if you clone the repo to a different location, update those two lines in each `.slurm` file. Archived logs from the original baseline run are in `results/baseline/logs/`.
 
 The scripts may still require updates to model caches and output directories before execution on another system.
 
