@@ -4,3 +4,5 @@ data/human_responses.md
 .DS_Store
 logs/*
 !logs/.gitkeep
+data/indexes/
+data/processed/
