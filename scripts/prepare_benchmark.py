@@ -2,9 +2,12 @@ import json
 import re
 from pathlib import Path
 
-MD_PATH = Path("Human Response_Roy.docx.md")
-DOCX_PATH = Path("Conversation 25.docx")
-OUT_PATH = Path("data/benchmark_25.json")
+REPO_ROOT = Path(__file__).resolve().parents[1]
+DATA_DIR = REPO_ROOT / "data"
+
+MD_PATH = DATA_DIR / "human_responses.md"
+DOCX_PATH = DATA_DIR / "benchmark_questions.txt"
+OUT_PATH = DATA_DIR / "benchmark_25.json"
 
 
 def parse_from_markdown(text: str) -> list[dict]:
@@ -79,7 +82,7 @@ def main() -> None:
         source = str(DOCX_PATH)
     else:
         raise FileNotFoundError(
-            "Neither 'Human Response_Roy.docx.md' nor 'Conversation 25.docx' was found."
+            f"Neither '{MD_PATH}' nor '{DOCX_PATH}' was found."
         )
 
     assert len(items) == 25, f"Expected 25 questions from {source}, got {len(items)}."

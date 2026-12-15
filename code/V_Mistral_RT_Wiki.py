@@ -1,4 +1,6 @@
 import re
+from pathlib import Path
+
 import torch
 import pandas as pd
 import numpy as np
@@ -12,15 +14,13 @@ from sentence_transformers import SentenceTransformer
 
 MODEL_NAME = "mistralai/Mistral-7B-Instruct-v0.3"
 
-RT_CSV_PATH = (
-#    "/choose user appropriate path/"
-    "allDoitTickets_CLEANED.csv"
-)
+REPO_ROOT = Path(__file__).resolve().parents[1]
+RESULTS_DIR = REPO_ROOT / "results" / "paper_scripts"
+RESULTS_DIR.mkdir(parents=True, exist_ok=True)
 
-WIKI_PDF_PATH = (
-    "/choose user appropriate path/"
-    "wiki_data.pdf"
-)
+RT_CSV_PATH = str(REPO_ROOT / "data" / "allDoitTickets_CLEANED.csv")
+
+WIKI_PDF_PATH = str(REPO_ROOT / "data" / "wiki_data.pdf")
 
 COL_SUBJECT = "SubjectNoHTML"
 COL_BODY = "TransactionContent"
@@ -34,7 +34,7 @@ WIKI_CHUNK_OVERLAP = 200
 
 MAX_NEW_TOKENS = 768
 
-LOG_PATH = "V1_mistral_rt_wiki.txt"
+LOG_PATH = RESULTS_DIR / "V1_mistral_rt_wiki.txt"
 
 FALLBACK_MESSAGE = (
     "I could not find enough reliable information in the Chip RT ticket "

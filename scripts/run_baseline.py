@@ -13,6 +13,9 @@ from pypdf import PdfReader
 from sentence_transformers import SentenceTransformer
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
+REPO_ROOT = Path(__file__).resolve().parents[1]
+DATA_DIR = REPO_ROOT / "data"
+
 MODELS = {
     "qwen": "Qwen/Qwen2.5-3B-Instruct",
     "mistral": "mistralai/Mistral-7B-Instruct-v0.3",
@@ -268,10 +271,10 @@ def generate(model, tokenizer, messages: list[dict]) -> tuple[str, int]:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Run chipRAG baseline batch evaluation.")
-    parser.add_argument("--benchmark", type=Path, default=Path("data/benchmark_25.json"))
-    parser.add_argument("--rt-csv", type=Path, default=Path("allDoitTickets_CLEANED.csv"))
-    parser.add_argument("--wiki-pdf", type=Path, default=Path("wiki_data.pdf"))
-    parser.add_argument("--out-dir", type=Path, default=Path("results/baseline"))
+    parser.add_argument("--benchmark", type=Path, default=DATA_DIR / "benchmark_25.json")
+    parser.add_argument("--rt-csv", type=Path, default=DATA_DIR / "allDoitTickets_CLEANED.csv")
+    parser.add_argument("--wiki-pdf", type=Path, default=DATA_DIR / "wiki_data.pdf")
+    parser.add_argument("--out-dir", type=Path, default=REPO_ROOT / "results" / "baseline")
     parser.add_argument("--models", nargs="+", choices=list(MODELS.keys()), default=list(MODELS.keys()))
     parser.add_argument("--conditions", nargs="+", choices=CONDITIONS, default=CONDITIONS)
     args = parser.parse_args()

@@ -1,7 +1,7 @@
 #!/bin/bash
 #SBATCH --job-name=chiprag_baseline
-#SBATCH --output=./output/baseline_%j.out
-#SBATCH --error=./output/baseline_%j.err
+#SBATCH --output=./logs/baseline_%j.out
+#SBATCH --error=./logs/baseline_%j.err
 #SBATCH --cluster=chip-gpu
 #SBATCH --account=pi_doit
 #SBATCH --partition=gpu
@@ -11,6 +11,9 @@
 #SBATCH --gres=gpu:1
 #SBATCH --mem=32G
 #SBATCH --time=02:00:00
+
+# Submit from the repo root: sbatch slurm/run_baseline.slurm
+# (logs/ must exist; it is tracked via logs/.gitkeep)
 
 set -euo pipefail
 cd "$SLURM_SUBMIT_DIR"
@@ -25,10 +28,10 @@ export TOKENIZERS_PARALLELISM=false
 source "${WORK_DIR}/chiprag_venv/bin/activate"
 
 # Make sure data/benchmark_25.json exists
-python prepare_benchmark.py
+python scripts/prepare_benchmark.py
 
-python -u run_baseline.py \
+python -u scripts/run_baseline.py \
   --benchmark data/benchmark_25.json \
-  --rt-csv allDoitTickets_CLEANED.csv \
-  --wiki-pdf "faq-export.pdf" \
+  --rt-csv data/allDoitTickets_CLEANED.csv \
+  --wiki-pdf data/wiki_data.pdf \
   --out-dir results/baseline

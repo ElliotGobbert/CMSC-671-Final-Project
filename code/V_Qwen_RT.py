@@ -1,6 +1,7 @@
 import os
 import re
 import time
+from pathlib import Path
 
 import torch
 import numpy as np
@@ -13,9 +14,13 @@ from sentence_transformers import SentenceTransformer
 # Config
 MODEL_NAME  = "Qwen/Qwen2.5-3B-Instruct"
 EMBED_NAME  = "sentence-transformers/all-MiniLM-L6-v2"
-RT_CSV_PATH = "/user_Path/allDoitTickets_CLEANED.csv"
-CACHE_DIR   = "rag_cache"
-LOG_FILE    = "Qwen_rt_v1.txt"
+REPO_ROOT   = Path(__file__).resolve().parents[1]
+RESULTS_DIR = REPO_ROOT / "results" / "paper_scripts"
+RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+
+RT_CSV_PATH = str(REPO_ROOT / "data" / "allDoitTickets_CLEANED.csv")
+CACHE_DIR   = str(REPO_ROOT / "rag_cache")
+LOG_FILE    = RESULTS_DIR / "Qwen_rt_v1.txt"
 
 COL_SUBJECT = "SubjectNoHTML"
 COL_BODY    = "TransactionContent"

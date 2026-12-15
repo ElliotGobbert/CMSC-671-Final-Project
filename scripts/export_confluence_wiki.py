@@ -11,7 +11,8 @@ from markdownify import markdownify as md
 
 BASE_URL = "https://umbc.atlassian.net"
 ROOT_PAGE_ID = "1082589207"  # UMBC HPCF - chip
-OUT_DIR = Path("wiki_markdown_export")
+REPO_ROOT = Path(__file__).resolve().parents[1]
+OUT_DIR = REPO_ROOT / "data" / "wiki_markdown_export"
 
 
 def make_session() -> requests.Session:

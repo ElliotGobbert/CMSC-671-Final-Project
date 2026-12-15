@@ -1,4 +1,6 @@
 import re
+from pathlib import Path
+
 import torch
 import pandas as pd
 import numpy as np
@@ -13,14 +15,13 @@ from sentence_transformers import SentenceTransformer
 
 MODEL_NAME = "Qwen/Qwen2.5-3B-Instruct"
 
-RT_CSV_PATH = (
-    " user_path"
-)
+REPO_ROOT = Path(__file__).resolve().parents[1]
+RESULTS_DIR = REPO_ROOT / "results" / "paper_scripts"
+RESULTS_DIR.mkdir(parents=True, exist_ok=True)
 
-WIKI_PDF_PATH = (
-    "user_path/"
-    "wiki_data.pdf"
-)
+RT_CSV_PATH = str(REPO_ROOT / "data" / "allDoitTickets_CLEANED.csv")
+
+WIKI_PDF_PATH = str(REPO_ROOT / "data" / "wiki_data.pdf")
 
 COL_SUBJECT = "SubjectNoHTML"
 COL_BODY = "TransactionContent"
@@ -34,7 +35,7 @@ WIKI_CHUNK_OVERLAP = 200
 
 MAX_NEW_TOKENS = 768
 
-LOG_PATH = "Qwen_wiki+rt_v1.txt"
+LOG_PATH = RESULTS_DIR / "Qwen_wiki+rt_v1.txt"
 
 FALLBACK_MESSAGE = (
     "I could not find enough reliable information in the chip_RT ticket "

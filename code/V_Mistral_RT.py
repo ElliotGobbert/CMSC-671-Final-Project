@@ -1,5 +1,7 @@
 import os
 import re
+from pathlib import Path
+
 import torch
 import pandas as pd
 import numpy as np
@@ -12,10 +14,11 @@ from sentence_transformers import SentenceTransformer
 
 MODEL_NAME = "mistralai/Mistral-7B-Instruct-v0.3"
 
-RT_CSV_PATH = (
-#    "/choose user appropriate path/"
-    "allDoitTickets_CLEANED.csv"
-)
+REPO_ROOT = Path(__file__).resolve().parents[1]
+RESULTS_DIR = REPO_ROOT / "results" / "paper_scripts"
+RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+
+RT_CSV_PATH = str(REPO_ROOT / "data" / "allDoitTickets_CLEANED.csv")
 
 COL_SUBJECT = "SubjectNoHTML"
 COL_BODY = "TransactionContent"
@@ -24,7 +27,7 @@ TOP_K = 3
 CHUNK_CHARS = 1500
 MAX_NEW_TOKENS = 768
 
-LOG_PATH = "V1_rt_mistral.txt"
+LOG_PATH = RESULTS_DIR / "V1_rt_mistral.txt"
 
 # GPU check
 

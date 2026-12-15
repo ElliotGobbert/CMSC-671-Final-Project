@@ -1,3 +1,6 @@
-allDoitTickets_CLEANED.csv
+data/allDoitTickets_CLEANED.csv
+data/human_responses.md
 .venv/
-Human Response_Roy.docx.md
+.DS_Store
+logs/*
+!logs/.gitkeep

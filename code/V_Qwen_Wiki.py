@@ -14,16 +14,18 @@ MODEL_NAME = "Qwen/Qwen2.5-3B-Instruct"
 EMBEDDING_MODEL_NAME = "sentence-transformers/all-MiniLM-L6-v2"
 
 # IMPORTANT: Change this filename to the exact wiki PDF.
-PDF_PATH = Path(
-    "user_path"
-)
+REPO_ROOT = Path(__file__).resolve().parents[1]
+RESULTS_DIR = REPO_ROOT / "results" / "paper_scripts"
+RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+
+PDF_PATH = REPO_ROOT / "data" / "wiki_data.pdf"
 
 TOP_K = 3
 CHUNK_SIZE = 1200
 CHUNK_OVERLAP = 200
 MAX_INPUT_TOKENS = 4096
 MAX_NEW_TOKENS = 768
-LOG_PATH = "Qwen_wiki_v1.txt"
+LOG_PATH = RESULTS_DIR / "Qwen_wiki_v1.txt"
 
 # GPU and model loading
 
