@@ -1,0 +1,127 @@
+[
+  {
+    "id": 1,
+    "question": "My Slurm job has been pending for two days. How can I determine the reason?",
+    "human_reference": "Depending on the cluster, consult output of \\`sprio\\` and \\`sshare\\` to determine the pending job priority. If the pending job has the highest priority, the pending job is requesting resources that are not available on the cluster."
+  },
+  {
+    "id": 2,
+    "question": "I accidentally filled my home directory, and now programs are failing. What steps should I take?",
+    "human_reference": "You should work to determine which files in your home directory are taking up space (particularly hidden files) and work to remove them from your home directory. Further, you should take steps to remove dependencies on your home directory from your code runs."
+  },
+  {
+    "id": 3,
+    "question": "I need to run a PyTorch training job on a GPU. How do I request the resources correctly?",
+    "human_reference": "Ensure that you are using the chip-gpu cluster. Then ensure that you include a request for slurm\u2019s generic resources (in this case a single or some number (N) GPUs) with the sbatch directive \\`--gres=gpu:N\\` . Requesting resources from Slurm is different than using the resources within your code run. The ideas above discuss requesting resources from Slur."
+  },
+  {
+    "id": 4,
+    "question": "How can I find out whether my project has exceeded its storage allocation?",
+    "human_reference": "Run \\`df -h /path/to/research/storage/directory\\`. The output will show the storage allocation of the research storage directory as well as what amount was used in this allocation."
+  },
+  {
+    "id": 5,
+    "question": "My batch job completed but produced no output file. How can I troubleshoot this?",
+    "human_reference": "Start by consulting the output of \\`sacct -Xj \\<job ID\\>\\`. This will show you any error code that the slurm job returned with. If there is an error code, the job may have terminated before slurm could write the output files. To troubleshoot further, you can place simple BASH \\`echo\\` commands strategically in your slurm sbatch file."
+  },
+  {
+    "id": 6,
+    "question": "I installed a Python package in my virtual environment, but the job cannot find it. Why?",
+    "human_reference": "This could be for a number of reasons. Could you share the steps you took in order to generate the virtual environment? Also, what type of virtual environment are you using? Please share share your software environment (your .bashrc, the output of \\`module list\\`, as well as any changes to this environment that your Slurm submission scripts might run)."
+  },
+  {
+    "id": 7,
+    "question": "How do I transfer several hundred gigabytes of data to chip efficiently?",
+    "human_reference": "This depends strongly on the origin of the data and what you mean by \u201cefficient.\u201d Simple steps to accomplish a transfer of several hundred gigabytes assuming the data resides on a local Linux workstation are to (1) tar or zip all of the data into one file and then use (2) \\`rsync -avz --partial --progress source_path/ destination_path/\\`. This command preserves file permission on the transfer, give verbose output, attempt to compress the files in transit, retain partial files, and show transfer progress. Let me know if you are not using a Linux workstation as your source. Try to do this work from a network location close to the storage cluster (i.e., on the same network) as opposed to from a remote location (i.e., home)."
+  },
+  {
+    "id": 8,
+    "question": "I need to run the same analysis on hundreds of files. What HPC approach is recommended?",
+    "human_reference": "The recommended approach depends strongly on the details of the analysis and the dataset being analyzed. A good first step is to generate a Slurm array job. Such a job will execute the same code for any number of identical (or only slightly different) jobs."
+  },
+  {
+    "id": 9,
+    "question": "How do I verify that my MPI application is using all the requested tasks?",
+    "human_reference": "If you wrote the application yourself, consider asking the main task what the size of the MPI_COMM_WORLD parameter. If you did not write the application yourself, you may be able to enable some verbose output. Could you share which of these best applies so I can help further?"
+  },
+  {
+    "id": 10,
+    "question": "For chip cluster, I am unsure whether to use CPUs or GPUs for my workload. How should I decide?",
+    "human_reference": "GPUs excel at handling massive, embarrassingly parallel workloads like deep learning and high-throughput inference, where the same operation is applied simultaneously across vast amounts of data. However, because GPUs operate at lower clock speeds and lack complex memory management, they are poorly suited for sequential tasks or code with heavy conditional branching. Instead, CPUs are the ideal choice for data preprocessing, complex logic, and sequential algorithms where each step relies on the previous one. Additionally, CPUs are better for debugging and running small-scale models, as the data transfer overhead required to use a GPU in these scenarios would outweigh any potential speed advantages.\n\n    In either case, you cannot use a GPU without a CPU, since CPUs within the chip infrastructure are still required for ETL operations \u2013 Extract, Transform, Load operations."
+  },
+  {
+    "id": 11,
+    "question": "How do I compare the performance of a serial and a parallel version of my code?",
+    "human_reference": "Comparing performance of serial and parallel versions of code relies on an understanding of what you mean by \u201cperformance.\u201d If this means time to completion, you can simply start a timer before each run, then stop the timer after the run, then compare the elapsed time. Let me know if you\u2019d like to discuss a different type of performance."
+  },
+  {
+    "id": 12,
+    "question": "How can I check whether a software package is already installed on chip? Should I only allocate 90% of the RAM? Is there a major difference in the computer speed of C18 vs C21? Additionally, do I need to be concerned about the disk storage location that it's writing to for I/O bottlenecks?",
+    "human_reference": "Which of these questions should I try to answer in this ticket? Tickets are only meant to handle a distinct issue. When additional issues or questions unrelated to the first arise, separate tickets should be submitted. Focusing on the first question: You can consult the output of \\`module avail\\` to see whether a software package is already installed on chip."
+  },
+  {
+    "id": 13,
+    "question": "My job is running much slower than expected. What diagnostic information should I collect? Also, how can I check why my job is pending and whether changing my requested resources could reduce the wait time?",
+    "human_reference": "Which of these questions should I try to answer in this ticket? Tickets are only meant to handle a distinct issue. When additional issues or questions unrelated to the first arise, separate tickets should be submitted. Focusing on the first question: The answer depends strongly on what your job is doing. Is it a simulation? Is it reading/writing GBs of data? From where is this data being read/written?\n\n    You should consider running a scalability study on your job. Start with the smallest version of your job and aim to measure the elapsed time of each portion of your job. Increase the size of your job incrementally and compare elapsed runtimes. The portions of your job that see increased elapsed time may have some bottleneck that doesn\u2019t scale-up well. For a deeper discussion, could you share what your job is trying to accomplish?"
+  },
+  {
+    "id": 14,
+    "question": "What is the best way to share large datasets with collaborators on chip?",
+    "human_reference": "The chip cluster is not a storage sharing platform. Data should be downloaded to a local machine and then you can use commodity cloud storage platforms like Dropbox, Google Drive, or Box to share this data with collaborators."
+  },
+  {
+    "id": 15,
+    "question": "How do I clean up old files to recover quota space safely?",
+    "human_reference": "Use recursive commands sparingly and carefully. Related, specify exact file paths to remove as opposed to relative paths or directories. You may also consider downloading data to a local machine before removing data from the cluster. In this way, you have a backup you can choose to remove fully at a later date while still recovering quota space."
+  },
+  {
+    "id": 16,
+    "question": "My Slurm job failed with an out-of-memory error. How can I determine whether it ran out of RAM, GPU memory, or storage space? Also Could you please let me know how I can move to my research directory any large cache during execution?",
+    "human_reference": "Which of these questions should I try to answer in this ticket? Tickets are only meant to handle a distinct issue. When additional issues or questions unrelated to the first arise, separate tickets should be submitted. Focusing on the first question: You can normally consult the slurm.err (or similar error file) for a more exact job failure message. Messages mentioning cgroups or RAM refer to RAM usage. Messages referring to specific GPU-enabled computations (e.g., quoting pyTorch commands or similar) are likely due to GPU memory. Out of Memory errors do not refer to lack of available hard disk storage."
+  },
+  {
+    "id": 17,
+    "question": "How can I determine whether my GPU is actually being utilized during execution?",
+    "human_reference": "You can login directly to the cluster node running your job and run \\`nvidia-smi\\` the output should show whether the allocated GPU is running any code. You can also run this command from within your Slurm submission script."
+  },
+  {
+    "id": 18,
+    "question": "What steps should a new user complete before submitting their first production job?",
+    "human_reference": "Any new user should complete the tutorial materials present on the UMBC HPCF Wiki pages before submitting their first research job."
+  },
+  {
+    "id": 19,
+    "question": "I'm trying to run the `srun` command to be able to load a specific Python module. But it takes a lot of time for the `srun` to allocate resources, what do i do now?",
+    "human_reference": "Sometimes cluster resources take a few moments to load. You should wait for the operation to complete and consider pruning unused software modules/calls from your basic user environment or Slurm submission scripts"
+  },
+  {
+    "id": 20,
+    "question": "I am training a CNN on synthetic time-series data and need to run the training many times to calculate error bars. I have been requesting more Slurm resources to speed this up, but requesting 4 GPUs instead of 2 causes my jobs to wait in the queue for hours. I also cannot request more than 32 GB of GPU memory. How should I choose `--gres`, `--cpus-per-task`, `--ntasks`, `--ntasks-per-node`, and `--nodes` to reduce both my training time and queue wait time? Would running multiple smaller jobs be more efficient than requesting more resources for one job?",
+    "human_reference": "From the information provided, there is no way to tell what would make your jobs run more efficiently. Requesting four (or two) GPUs is very different from using four (or two) GPUs effectively, so I would not assume that adding more GPUs to your Slurm submission script will affect the runtime performance of your job. The GPU memory you mention may simply be the amount of GPU memory available to a single GPU card. There is currently no way to request a piece of a GPU card or a piece of the available GPU card memory. The Slurm directives you mention may certainly contribute to runtime performance, but there\u2019s no way to tell from the information provided what the best set of directives might be. If you could share answers to some of the following questions, I may be able to help more.\n\nHow are the GPUs being used in your job? How large is the dataset? If the dataset does not entirely fit onto the GPU card memory, what process are you using to run the learning routines in batches? Please also describe your use of epochs or other batching-like processes. What do you expect the CPUs to be doing during your job run?"
+  },
+  {
+    "id": 21,
+    "question": "I am trying to use `srun` so that I can load a specific Python module, but `srun` is taking a long time to allocate resources. Usually it takes only a few minutes, but recently I have waited one or even several hours without getting an allocation. Trying at different times of the day has not helped. Why might this be happening, and how can I determine what is causing the delay?",
+    "human_reference": "Sometimes cluster resources take a few moments to load. You should wait for the operation to complete and consider pruning unused software modules/calls from your basic user environment or Slurm submission scripts"
+  },
+  {
+    "id": 22,
+    "question": "I need to submit a GPU job on chip, but I am not sure which partition and QOS I should use or what GPU resources I am allowed to request.",
+    "human_reference": "Please see the chip HPCF cluster documentation on Slurm partitions, QOSs, and usage rules."
+  },
+  {
+    "id": 23,
+    "question": "How can I determine the correct `sbatch` settings for my job?",
+    "human_reference": "There is no \u201ccorrect\u201d set of sbatch settings (Slurm directives) for any job. The set that allows the job to run \u201cbest\u201d according to various metrics depends on the available cluster resources and the nature of your job. Could you explain what types of cluster resources you need and what your job is expected to do?\n\n    In general, aim to request the smallest amount of CPUs, GPU cards, memory, and time that are necessary for your job to run."
+  },
+  {
+    "id": 24,
+    "question": "I need to transfer a very large dataset (hundreds of GB) to the cluster. What transfer method and storage location should I use, and are there any chip-specific procedures or restrictions I need to follow?",
+    "human_reference": "This depends strongly on the origin of the data and what you mean by \u201cefficient.\u201d Simple steps to accomplish a transfer of several hundred gigabytes assuming the data resides on a local Linux workstation are to (1) tar or zip all of the data into one file and then use (2) \\`rsync -avz --partial --progress source_path/ destination_path/\\`. This command preserves file permission on the transfer, give verbose output, attempt to compress the files in transit, retain partial files, and show transfer progress. Let me know if you are not using a Linux workstation as your source. Try to do this work from a network location close to the storage cluster (i.e., on the same network) as opposed to from a remote location (i.e., home)."
+  },
+  {
+    "id": 25,
+    "question": "I have hundreds of independent experiments to run on chip. Should I submit them as separate jobs, use a Slurm job array, or request multiple GPUs in one job?",
+    "human_reference": "This is entirely up to you. Separate jobs are OK to use, but keeping track of job IDs and submission scripts might be cumbersome. Array jobs will ameliorate this issue by organizing all runs under one Slurm Job ID as well as requiring only one Slurm submission script. The mention of multiple GPUs in one job seems to be related to a separate question \u2013 but using multiple GPUs in one job is perfectly fine. Could you explain more about what you\u2019re trying to accomplish?"
+  }
+]

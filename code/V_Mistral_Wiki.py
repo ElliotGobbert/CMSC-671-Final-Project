@@ -1,4 +1,6 @@
 import re
+from pathlib import Path
+
 import torch
 import numpy as np
 import faiss
@@ -13,10 +15,11 @@ from sentence_transformers import SentenceTransformer
 
 MODEL_NAME = "mistralai/Mistral-7B-Instruct-v0.3"
 
-PDF_PATH = (
-    "/user_path/"
-    "wiki_data.pdf"
-)
+REPO_ROOT = Path(__file__).resolve().parents[1]
+RESULTS_DIR = REPO_ROOT / "results" / "paper_scripts"
+RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+
+PDF_PATH = str(REPO_ROOT / "data" / "wiki_data.pdf")
 
 TOP_K = 3
 CHUNK_CHARS = 1200
@@ -24,7 +27,7 @@ CHUNK_OVERLAP = 200
 MAX_INPUT_TOKENS = 4096
 MAX_NEW_TOKENS = 768
 
-LOG_PATH = "V1_mistral_wiki.txt"
+LOG_PATH = RESULTS_DIR / "V1_mistral_wiki.txt"
 
 # GPU check
 

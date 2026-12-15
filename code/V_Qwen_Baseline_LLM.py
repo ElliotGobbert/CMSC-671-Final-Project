@@ -1,6 +1,12 @@
 import time
+from pathlib import Path
+
 import torch
 from transformers import AutoTokenizer, AutoModelForCausalLM
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+RESULTS_DIR = REPO_ROOT / "results" / "paper_scripts"
+RESULTS_DIR.mkdir(parents=True, exist_ok=True)
 
 # ----- GPU check -----
 print("CUDA available:", torch.cuda.is_available())
@@ -13,7 +19,7 @@ else:
 
 # ----- Baseline LLM -----
 MODEL_NAME = "Qwen/Qwen2.5-3B-Instruct"
-LOG_FILE = "Baseline_qwen_v1.txt"
+LOG_FILE = RESULTS_DIR / "Baseline_qwen_v1.txt"
 
 tokenizer = AutoTokenizer.from_pretrained(MODEL_NAME)
 model = AutoModelForCausalLM.from_pretrained(

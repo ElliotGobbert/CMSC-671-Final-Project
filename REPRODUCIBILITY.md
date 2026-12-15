@@ -86,7 +86,19 @@ python -u <experiment_script>.py
 
 Replace `<experiment_script>` with the filename of the desired configuration in the `code/` directory.
 
-The scripts may require updates to local input paths, model caches, and output directories before execution on another system.
+The scripts resolve their inputs relative to the repository root, so they can be launched from any working directory:
+
+| Path | Purpose |
+|---|---|
+| `data/allDoitTickets_CLEANED.csv` | RT ticket export (restricted, gitignored; must be supplied) |
+| `data/wiki_data.pdf` | HPC wiki export used as the Wiki knowledge source |
+| `data/benchmark_questions.txt` | The 25 benchmark questions |
+| `results/paper_scripts/` | Answer logs written by the eight `code/V_*.py` scripts |
+| `rag_cache/` | FAISS/parquet cache written by `V_Qwen_RT.py` (repo root) |
+
+The batch baseline pipeline lives in `scripts/` (`run_baseline.py`, `prepare_benchmark.py`, `export_confluence_wiki.py`), with Slurm job scripts in `slurm/`. The Slurm scripts find the repository root on their own, so you can submit from the root (`sbatch slurm/run_baseline.slurm`) or from inside `slurm/` (`sbatch run_baseline.slurm`). Slurm output goes to `logs/` through absolute `#SBATCH --output/--error` paths, so if you clone the repo to a different location, update those two lines in each `.slurm` file. Archived logs from the original baseline run are in `results/baseline/logs/`.
+
+The scripts may still require updates to model caches and output directories before execution on another system.
 
 ### 5. Retrieval Configuration
 

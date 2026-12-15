@@ -1,0 +1,228 @@
+Saved 25 benchmark questions from Human Response_Roy.docx.md -> data/benchmark_25.json
+CUDA available: True
+GPU: NVIDIA L40S
+Loaded 25 benchmark questions.
+RT chunks: 486
+Wiki PDF chunks: 432
+
+=== Loading Qwen/Qwen2.5-3B-Instruct ===
+
+--- Running qwen | no_rag -> results/baseline/qwen__no_rag.jsonl ---
+  [Q01] 16.4s | 407 tokens
+  [Q02] 8.8s | 510 tokens
+  [Q03] 7.2s | 418 tokens
+  [Q04] 6.8s | 394 tokens
+  [Q05] 5.1s | 298 tokens
+  [Q06] 7.5s | 432 tokens
+  [Q07] 7.1s | 414 tokens
+  [Q08] 5.6s | 325 tokens
+  [Q09] 8.0s | 461 tokens
+  [Q10] 6.5s | 374 tokens
+  [Q11] 6.7s | 388 tokens
+  [Q12] 12.4s | 713 tokens
+  [Q13] 13.0s | 755 tokens
+  [Q14] 5.0s | 289 tokens
+  [Q15] 5.7s | 329 tokens
+  [Q16] 9.7s | 562 tokens
+  [Q17] 5.5s | 316 tokens
+  [Q18] 6.0s | 349 tokens
+  [Q19] 9.6s | 556 tokens
+  [Q20] 11.9s | 693 tokens
+  [Q21] 7.3s | 422 tokens
+  [Q22] 9.8s | 566 tokens
+  [Q23] 6.0s | 347 tokens
+  [Q24] 7.9s | 458 tokens
+  [Q25] 11.4s | 660 tokens
+
+--- Running qwen | rt -> results/baseline/qwen__rt.jsonl ---
+  [Q01] 7.7s | 403 tokens
+  [Q02] 5.8s | 332 tokens
+  [Q03] 8.2s | 471 tokens
+  [Q04] 8.2s | 472 tokens
+  [Q05] 6.6s | 375 tokens
+  [Q06] 7.6s | 435 tokens
+  [Q07] 8.8s | 503 tokens
+  [Q08] 6.3s | 358 tokens
+  [Q09] 8.5s | 487 tokens
+  [Q10] 8.2s | 467 tokens
+  [Q11] 10.9s | 624 tokens
+  [Q12] 13.4s | 768 tokens
+  [Q13] 9.2s | 526 tokens
+  [Q14] 6.6s | 380 tokens
+  [Q15] 7.2s | 408 tokens
+  [Q16] 13.4s | 768 tokens
+  [Q17] 7.8s | 449 tokens
+  [Q18] 8.5s | 487 tokens
+  [Q19] 13.3s | 768 tokens
+  [Q20] 10.3s | 593 tokens
+  [Q21] 11.5s | 665 tokens
+  [Q22] 8.6s | 492 tokens
+  [Q23] 7.6s | 439 tokens
+  [Q24] 8.6s | 495 tokens
+  [Q25] 8.4s | 482 tokens
+
+--- Running qwen | wiki -> results/baseline/qwen__wiki.jsonl ---
+  [Q01] 6.6s | 379 tokens
+  [Q02] 7.8s | 451 tokens
+  [Q03] 6.9s | 398 tokens
+  [Q04] 5.9s | 342 tokens
+  [Q05] 6.6s | 382 tokens
+  [Q06] 7.0s | 400 tokens
+  [Q07] 6.8s | 392 tokens
+  [Q08] 6.8s | 388 tokens
+  [Q09] 8.2s | 467 tokens
+  [Q10] 7.5s | 431 tokens
+  [Q11] 7.8s | 445 tokens
+  [Q12] 12.2s | 700 tokens
+  [Q13] 10.7s | 610 tokens
+  [Q14] 7.2s | 412 tokens
+  [Q15] 8.9s | 511 tokens
+  [Q16] 10.0s | 576 tokens
+  [Q17] 5.6s | 321 tokens
+  [Q18] 8.8s | 502 tokens
+  [Q19] 7.7s | 443 tokens
+  [Q20] 10.5s | 602 tokens
+  [Q21] 8.0s | 456 tokens
+  [Q22] 6.5s | 370 tokens
+  [Q23] 7.5s | 427 tokens
+  [Q24] 7.2s | 414 tokens
+  [Q25] 7.1s | 404 tokens
+
+--- Running qwen | rt_wiki -> results/baseline/qwen__rt_wiki.jsonl ---
+  [Q01] 6.2s | 353 tokens
+  [Q02] 9.5s | 547 tokens
+  [Q03] 11.2s | 642 tokens
+  [Q04] 6.8s | 391 tokens
+  [Q05] 7.5s | 430 tokens
+  [Q06] 7.1s | 411 tokens
+  [Q07] 9.1s | 524 tokens
+  [Q08] 6.1s | 350 tokens
+  [Q09] 7.6s | 437 tokens
+  [Q10] 6.6s | 377 tokens
+  [Q11] 7.4s | 424 tokens
+  [Q12] 8.7s | 497 tokens
+  [Q13] 8.4s | 484 tokens
+  [Q14] 4.8s | 272 tokens
+  [Q15] 6.4s | 365 tokens
+  [Q16] 11.6s | 664 tokens
+  [Q17] 6.6s | 380 tokens
+  [Q18] 6.1s | 348 tokens
+  [Q19] 9.2s | 527 tokens
+  [Q20] 10.0s | 573 tokens
+  [Q21] 9.3s | 533 tokens
+  [Q22] 10.4s | 596 tokens
+  [Q23] 7.5s | 430 tokens
+  [Q24] 6.9s | 395 tokens
+  [Q25] 5.9s | 340 tokens
+
+=== Loading mistralai/Mistral-7B-Instruct-v0.3 ===
+
+--- Running mistral | no_rag -> results/baseline/mistral__no_rag.jsonl ---
+  [Q01] 8.6s | 389 tokens
+  [Q02] 9.6s | 442 tokens
+  [Q03] 13.3s | 610 tokens
+  [Q04] 8.1s | 372 tokens
+  [Q05] 7.5s | 347 tokens
+  [Q06] 9.6s | 442 tokens
+  [Q07] 9.2s | 422 tokens
+  [Q08] 9.2s | 422 tokens
+  [Q09] 12.3s | 566 tokens
+  [Q10] 7.6s | 348 tokens
+  [Q11] 8.5s | 391 tokens
+  [Q12] 8.3s | 381 tokens
+  [Q13] 10.8s | 497 tokens
+  [Q14] 15.8s | 727 tokens
+  [Q15] 9.2s | 423 tokens
+  [Q16] 13.9s | 639 tokens
+  [Q17] 8.0s | 366 tokens
+  [Q18] 10.8s | 498 tokens
+  [Q19] 6.8s | 313 tokens
+  [Q20] 11.8s | 543 tokens
+  [Q21] 7.6s | 349 tokens
+  [Q22] 13.8s | 635 tokens
+  [Q23] 12.2s | 559 tokens
+  [Q24] 12.7s | 583 tokens
+  [Q25] 10.2s | 469 tokens
+
+--- Running mistral | rt -> results/baseline/mistral__rt.jsonl ---
+  [Q01] 7.1s | 319 tokens
+  [Q02] 8.6s | 387 tokens
+  [Q03] 10.3s | 459 tokens
+  [Q04] 11.8s | 525 tokens
+  [Q05] 16.7s | 744 tokens
+  [Q06] 8.0s | 356 tokens
+  [Q07] 15.2s | 682 tokens
+  [Q08] 11.6s | 521 tokens
+  [Q09] 12.6s | 562 tokens
+  [Q10] 9.6s | 433 tokens
+  [Q11] 10.3s | 460 tokens
+  [Q12] 9.4s | 424 tokens
+  [Q13] 12.8s | 576 tokens
+  [Q14] 10.6s | 476 tokens
+  [Q15] 8.6s | 380 tokens
+  [Q16] 10.5s | 470 tokens
+  [Q17] 9.1s | 404 tokens
+  [Q18] 12.0s | 540 tokens
+  [Q19] 7.2s | 317 tokens
+  [Q20] 10.7s | 479 tokens
+  [Q21] 7.5s | 331 tokens
+  [Q22] 11.9s | 528 tokens
+  [Q23] 8.6s | 387 tokens
+  [Q24] 8.3s | 371 tokens
+  [Q25] 10.3s | 463 tokens
+
+--- Running mistral | wiki -> results/baseline/mistral__wiki.jsonl ---
+  [Q01] 10.0s | 448 tokens
+  [Q02] 8.9s | 400 tokens
+  [Q03] 10.2s | 459 tokens
+  [Q04] 9.3s | 423 tokens
+  [Q05] 11.0s | 496 tokens
+  [Q06] 8.3s | 376 tokens
+  [Q07] 14.2s | 637 tokens
+  [Q08] 10.9s | 493 tokens
+  [Q09] 12.6s | 561 tokens
+  [Q10] 15.1s | 681 tokens
+  [Q11] 9.3s | 418 tokens
+  [Q12] 9.7s | 429 tokens
+  [Q13] 10.1s | 454 tokens
+  [Q14] 8.5s | 379 tokens
+  [Q15] 8.8s | 394 tokens
+  [Q16] 12.4s | 559 tokens
+  [Q17] 9.8s | 443 tokens
+  [Q18] 7.2s | 323 tokens
+  [Q19] 9.7s | 441 tokens
+  [Q20] 11.3s | 508 tokens
+  [Q21] 9.7s | 437 tokens
+  [Q22] 7.2s | 321 tokens
+  [Q23] 10.1s | 457 tokens
+  [Q24] 9.8s | 441 tokens
+  [Q25] 16.0s | 719 tokens
+
+--- Running mistral | rt_wiki -> results/baseline/mistral__rt_wiki.jsonl ---
+  [Q01] 8.8s | 394 tokens
+  [Q02] 7.0s | 315 tokens
+  [Q03] 10.3s | 466 tokens
+  [Q04] 7.4s | 334 tokens
+  [Q05] 8.8s | 399 tokens
+  [Q06] 10.2s | 461 tokens
+  [Q07] 14.1s | 634 tokens
+  [Q08] 10.4s | 466 tokens
+  [Q09] 17.2s | 768 tokens
+  [Q10] 10.3s | 462 tokens
+  [Q11] 10.2s | 458 tokens
+  [Q12] 11.0s | 486 tokens
+  [Q13] 10.1s | 451 tokens
+  [Q14] 7.6s | 341 tokens
+  [Q15] 9.8s | 437 tokens
+  [Q16] 12.5s | 562 tokens
+  [Q17] 11.3s | 508 tokens
+  [Q18] 10.2s | 458 tokens
+  [Q19] 12.0s | 539 tokens
+  [Q20] 9.5s | 426 tokens
+  [Q21] 9.2s | 406 tokens
+  [Q22] 8.7s | 388 tokens
+  [Q23] 13.3s | 602 tokens
+  [Q24] 8.3s | 374 tokens
+  [Q25] 12.1s | 545 tokens
+
+All requested baseline runs completed successfully.

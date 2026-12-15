@@ -1,3 +1,57 @@
+# chipRAG — CMSC 671 Course Project Fork
+
+> **This repository is a course-project fork of the upstream chipRAG research repository, [big-data-lab-umbc/chipRAG](https://github.com/big-data-lab-umbc/chipRAG).** The research, benchmark, and original experiment scripts belong to the upstream authors (Tartela Tabassum, Elliot Gobbert, Roy Prouty, and Jianwu Wang). The upstream paper is *Benchmarking Large Language Models with Institutional Knowledge-Based Retrieval-Augmented Generation for High-Performance Computing User Support* (to appear in IEEE BigData 2026).
+
+## About this fork
+
+This fork supports Elliot Gobbert's final project for **CMSC 671** at UMBC, *Structure-Aware Document Chunking for Institutional Retrieval-Augmented Generation in High-Performance Computing*.
+
+The upstream chipRAG study found that naive RAG did not consistently improve expert-perceived answer quality on UMBC chip HPC support questions. One suspected cause is document preprocessing: the wiki PDF was split into fixed 1,200-character chunks with no regard for section boundaries, which can sever multi-step commands and strip their parent-section context. The course project isolates that preprocessing step.
+
+### Planned work (from the project proposal)
+
+1. **Structure-aware wiki chunking**, replacing the fixed-window `pypdf` splitter with (a) layout-aware header splitting using PyMuPDF font metadata, and (b) semantic boundary chunking using `all-MiniLM-L6-v2` similarity drops.
+2. **Structured ticket representations** (Problem / Environment / Resolution) for the 486 anonymized RT tickets, as a secondary ablation.
+3. **Re-running the 25 benchmark questions** on Qwen2.5-3B-Instruct and Mistral-7B-Instruct-v0.3 under Wiki-only and combined Wiki+Ticket RAG, using the same retrieval settings as upstream (FAISS `IndexFlatIP`, top-k 3, greedy decoding).
+4. **A three-tier automated evaluation** in place of a second human study:
+   - retrieval diagnostics (top-k cosine similarity and the Wiki-to-Ticket retrieval ratio),
+   - reference-based alignment with the human answers (BERTScore and ROUGE-L),
+   - command-safety and faithfulness checks (regex flags for destructive commands plus an LLM judge).
+
+### Current status
+
+| Item | Status |
+|---|---|
+| Upstream experiment scripts (`code/`) | Included, with paths made repo-relative |
+| Batch baseline re-run of all 8 configurations on the 25 questions (`scripts/run_baseline.py`) | Done; outputs in `results/baseline/` |
+| Structure-aware chunking, ticket structuring, and the automated evaluation suite | Not yet implemented |
+
+The upstream human-evaluation data is not part of this fork, and the Qualtrics exports are unavailable, so the scripts in `postprocessing/` are kept for reference but cannot be re-run here.
+
+### Repository layout
+
+```
+data/             inputs: RT ticket CSV (restricted, gitignored), wiki_data.pdf, wiki_markdown_export/,
+                  benchmark_questions.txt, benchmark_25.json, human_responses.md (gitignored)
+code/             the 8 original paper scripts (V_{Qwen,Mistral}_{Baseline_LLM,RT,Wiki,RT_Wiki}.py)
+scripts/          baseline batch pipeline and helpers (run_baseline.py, prepare_benchmark.py, export_confluence_wiki.py)
+slurm/            Slurm job scripts for the chip cluster (setup_env.slurm, run_baseline.slurm)
+logs/             Slurm output (gitignored)
+results/          baseline/ (batch outputs and archived Slurm logs) and paper_scripts/ (answer logs from code/)
+postprocessing/   upstream statistical-analysis scripts and outputs
+```
+
+Everything runs on UMBC's chip cluster; see [REPRODUCIBILITY.md](REPRODUCIBILITY.md) for the environment and how to submit jobs. All dependencies are in a single `requirements.txt`, installed into one virtual environment by `slurm/setup_env.slurm`.
+
+**Data availability:** The RT ticket export and wiki export contain restricted institutional information and must not be redistributed. They are supplied locally under `data/`, and the ticket CSV is gitignored.
+
+---
+
+# Upstream chipRAG README
+
+*The remainder of this file is the upstream project README, kept for context. Its paths and links have been updated to this fork's layout.*
+
+
 # Abstract
 Large Language Models (LLMs) offer promising capabilities for technical support but often lack institutional knowledge required for reliable high-performance computing (HPC) user assistance. Retrieval-Augmented Generation (RAG) incorporates external knowledge into LLM responses, but its effectiveness may depend on the knowledge source. This study presents chipRAG, an institutional HPC support benchmarking framework investigating how knowledge sources affect expert-perceived response quality. We evaluated two LLMs, namely Qwen2.5-3B and Mistral-7B, under four configurations: no RAG, historical support-ticket RAG, procedural wiki RAG, and combined ticket+wiki RAG. Eight LLM configurations and a human reference were assessed using 25 HPC support questions and seven criteria: relevance, HPC specificity, actionability, correctness, site-policy compliance, hallucination avoidance, and noise-copying avoidance. Five HPC experts completed 40 survey submissions, yielding 6,982 valid criterion-level ratings on a five-point Likert scale. Friedman tests and planned Holm-adjusted Wilcoxon signed-rank comparisons examined differences among configurations and between LLM-generated and human reference responses. Results indicate that wiki-based RAG generally received more favorable ratings on several technical criteria, particularly for Mistral-7B, whereas historical support-ticket RAG showed limited and inconsistent benefits. Combining support tickets and procedural wiki documentation did not consistently outperform individual knowledge sources. Human reference responses received significantly higher ratings than all eight LLM configurations on five of seven evaluation criteria under criterion-level Holm adjustment. Differences in relevance were less consistent, while no significant differences were detected for actionability. These findings highlight the importance of knowledge-source selection and domain-specific expert evaluation when developing RAG-based HPC support systems.
 
@@ -186,8 +240,9 @@ These results highlight the importance of knowledge-source selection and domain-
 
 The experimental implementation consists of eight model-configuration scripts, corresponding to the two LLMs and four retrieval conditions. For the experimental environment, dependencies, GPU allocation, and execution instructions, see the [Reproducibility Guide](REPRODUCIBILITY.md).
 - [Experiment Scripts](code/)
-- [Statistical Results](Postprocessing%20results/)
-- [25 Benchmark Questions](Conversation%2025.docx)
+- [Baseline Batch Pipeline](scripts/) and [Slurm Job Scripts](slurm/)
+- [Statistical Results](postprocessing/)
+- [25 Benchmark Questions](data/benchmark_questions.txt)
 
 **Repository status:** Experimental scripts, dependency specifications, and approved reproducibility artifacts will be documented as they become available. This README does not imply that restricted institutional datasets are publicly available.
 

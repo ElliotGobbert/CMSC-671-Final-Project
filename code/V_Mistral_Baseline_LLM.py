@@ -1,5 +1,12 @@
+from pathlib import Path
+
 import torch
 from transformers import AutoTokenizer, AutoModelForCausalLM
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+RESULTS_DIR = REPO_ROOT / "results" / "paper_scripts"
+RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+LOG_PATH = RESULTS_DIR / "V1_mistral7b_Baseline.txt"
 
 
 # GPU check
@@ -92,7 +99,7 @@ while True:
     print(answer)
 
     with open(
-        "V1_mistral7b_Baseline.txt",
+        LOG_PATH,
         "a",
         encoding="utf-8"
     ) as f:
