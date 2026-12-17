@@ -96,7 +96,17 @@ The scripts resolve their inputs relative to the repository root, so they can be
 | `results/paper_scripts/` | Answer logs written by the eight `code/V_*.py` scripts |
 | `rag_cache/` | FAISS/parquet cache written by `V_Qwen_RT.py` (repo root) |
 
-The batch baseline pipeline lives in `scripts/` (`run_baseline.py`, `prepare_benchmark.py`, `export_confluence_wiki.py`), with Slurm job scripts in `slurm/`. The Slurm scripts find the repository root on their own, so you can submit from the root (`sbatch slurm/run_baseline.slurm`) or from inside `slurm/` (`sbatch run_baseline.slurm`). Slurm output goes to `logs/` through absolute `#SBATCH --output/--error` paths, so if you clone the repo to a different location, update those two lines in each `.slurm` file. Archived logs from the original baseline run are in `results/baseline/logs/`.
+The batch pipeline lives in `scripts/`, with Slurm job scripts in `slurm/`. Run order on the cluster (each job finds the repository root on its own, so you can submit from the root with `sbatch slurm/<name>.slurm` or from inside `slurm/` with `sbatch <name>.slurm`):
+
+1. `setup_env.slurm`: creates the shared virtual environment and builds `data/benchmark_25.json` (once).
+2. `run_baseline.slurm`: re-runs the 8 upstream configurations into `results/baseline/`.
+3. `run_experiments.slurm`: builds wiki summaries with Qwen2.5-32B-Instruct, then runs the `md_fixed`, `md_structured`, `md_semantic` and `summary_links` variants into `results/<variant>/`.
+4. `evaluate_runs.slurm` and `evaluate_experiments.slurm`: score the baseline and the variants (BERTScore, ROUGE-L, cosine, command-safety checks and the Qwen2.5-32B judge) into `results/eval_*/`.
+5. `analyze_results.slurm`: Friedman and Holm-adjusted Wilcoxon tests, chunk diagnostics and figures into `results/analysis/`.
+
+Models used besides the two generators: `sentence-transformers/all-MiniLM-L6-v2` (embeddings), `Qwen/Qwen2.5-32B-Instruct` (summarizer and judge, 4-bit) and `roberta-large` (BERTScore default). Slurm output goes to `logs/` through absolute `#SBATCH --output/--error` paths, so if you clone the repo to a different location, update those two lines in each `.slurm` file. Archived logs from the original baseline run are in `results/baseline/logs/`.
+
+The raw RT ticket CSV (`data/allDoitTickets_CLEANED.csv`) is not in the repository and must be supplied locally for any `rt` or `rt_wiki` run.
 
 The scripts may still require updates to model caches and output directories before execution on another system.
 
